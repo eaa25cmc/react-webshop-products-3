@@ -3,15 +3,15 @@ import styles from "./Product.module.css";
 
 export default function Product({ product }) {
   return (
-    <Link to={`/products/${product.id}`} className="product-card-link">
+    <Link to={`/products/${product.id}`} className={styles.cardLink}>
       <article className={styles.productCard}>
-        <img src={product.image} className="product-image" />
-        <div className="product-info">
-          <h2 className="product-title">{product.title}</h2>
-          <p className="product-description">{product.description}</p>
-          <p className="product-price">DKK {product.price}</p>
+        <img src={product.image} className={styles.productImage} />
+        <div className={styles.productInfo}>
+          <h2 className={styles.productTitle}>{product.title}</h2>
+          <p className={styles.productDescription}>{product.description}</p>
+          <p className={styles.productPrice}>DKK {product.price}</p>
           <span
-            className={`product-stock  ${product.inStock ? "in-stock" : "out-of-stock"}`}
+            className={`${styles.productStock}  ${product.inStock ? styles.inStock : styles.outOfStock}`}
           >
             {product.inStock ? "In Stock" : "Out of Stock"}
           </span>

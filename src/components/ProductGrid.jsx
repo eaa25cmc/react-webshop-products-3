@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Product from "./Product";
 import styles from "./ProductGrid.module.css";
 
-export default function ProductGrid() {
+export default function ProductGrid({ searchTerm }) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -17,9 +17,16 @@ export default function ProductGrid() {
     fetchProducts();
   }, []);
 
+  const filteredProducts = products.filter((product) => {
+    const term = (searchTerm ?? "").toLowerCase();
+    const title = (product.title ?? "").toLowerCase();
+    const desc = (product.description ?? "").toLowerCase();
+    return title.includes(term) || desc.includes(term);
+  });
+
   return (
-    <section className={styles.productGrid}>
-      {products.map((product) => (
+    <section className={styles.productGrid} aria-label="Produktoversigt">
+      {filteredProducts.map((product) => (
         <Product key={product.id} product={product} />
       ))}
     </section>
