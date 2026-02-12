@@ -2,7 +2,11 @@ import { useEffect, useState } from "react";
 import Product from "./Product";
 import styles from "./ProductGrid.module.css";
 
-export default function ProductGrid({ searchTerm }) {
+export default function ProductGrid({
+  searchTerm = "",
+  selectedCategory = "ALL",
+  sortOption = "NONE",
+}) {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
@@ -21,12 +25,28 @@ export default function ProductGrid({ searchTerm }) {
     const term = (searchTerm ?? "").toLowerCase();
     const title = (product.title ?? "").toLowerCase();
     const desc = (product.description ?? "").toLowerCase();
-    return title.includes(term) || desc.includes(term);
+    const matchesSearch = title.includes(term) || desc.includes(term);
+
+    const matchesCategory =
+      selectedCategory === "ALL" || product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
   });
+
+  // Sorter de filtrerede produkter ved sort by
+  const sortedProducts = [...filteredProducts];
+
+  if (sortOption === "PRICE_ASC") {
+    sortedProducts.sort((a, b) => a.price - b.price);
+  } else if (sortOption === "PRICE_DESC") {
+    sortedProducts.sort((a, b) => b.price - a.price);
+  } else if (sortOption === "NAME_ASC") {
+    sortedProducts.sort((a, b) => a.title.localeCompare(b.title));
+  }
 
   return (
     <section className={styles.productGrid} aria-label="Produktoversigt">
-      {filteredProducts.map((product) => (
+      {sortedProducts.map((product) => (
         <Product key={product.id} product={product} />
       ))}
     </section>
