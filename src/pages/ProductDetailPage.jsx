@@ -1,5 +1,6 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
+import styles from "./ProductDetailPage.module.css";
 
 export default function ProductDetailPage() {
   const params = useParams();
@@ -8,10 +9,11 @@ export default function ProductDetailPage() {
 
   useEffect(() => {
     async function fetchProducts() {
-      const url = "https://raw.githubusercontent.com/cederdorff/race/refs/heads/master/data/webshop/products.json";
+      const url =
+        "https://raw.githubusercontent.com/cederdorff/race/refs/heads/master/data/webshop/products.json";
       const response = await fetch(url);
       const products = await response.json();
-      const productToDisplay = products.find(p => p.id === productId);
+      const productToDisplay = products.find((p) => p.id === productId);
       setProduct(productToDisplay);
     }
 
@@ -19,7 +21,7 @@ export default function ProductDetailPage() {
   }, [productId]);
 
   return (
-    <>
+    <div className={styles.productDetailPage}>
       <header>
         <h1>{product.title}</h1>
       </header>
@@ -33,10 +35,14 @@ export default function ProductDetailPage() {
             <h2>{product.title}</h2>
             <div className="product-rating">
               <span className="rating-stars">⭐ {product.rating?.rate}</span>
-              <span className="rating-count">({product.rating?.count} reviews)</span>
+              <span className="rating-count">
+                ({product.rating?.count} reviews)
+              </span>
             </div>
             <p className="product-price">DKK {product.price}</p>
-            <span className={`product-stock ${product.inStock ? "in-stock" : "out-of-stock"}`}>
+            <span
+              className={`product-stock ${product.inStock ? "in-stock" : "out-of-stock"}`}
+            >
               {product.inStock ? "In Stock" : "Out of Stock"}
             </span>
             <div className="product-description-section">
@@ -49,6 +55,6 @@ export default function ProductDetailPage() {
           </div>
         </div>
       </main>
-    </>
+    </div>
   );
 }

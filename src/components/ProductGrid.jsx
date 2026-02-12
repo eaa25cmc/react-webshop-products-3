@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import Product from "./Product";
+import styles from "./ProductGrid.module.css";
 
 export default function ProductGrid() {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
     async function fetchProducts() {
-      const url = "https://raw.githubusercontent.com/cederdorff/race/refs/heads/master/data/webshop/products.json";
+      const url =
+        "https://raw.githubusercontent.com/cederdorff/race/refs/heads/master/data/webshop/products.json";
       const response = await fetch(url);
       const data = await response.json();
       setProducts(data);
@@ -16,8 +18,8 @@ export default function ProductGrid() {
   }, []);
 
   return (
-    <section className="product-grid">
-      {products.map(product => (
+    <section className={styles.productGrid}>
+      {products.map((product) => (
         <Product key={product.id} product={product} />
       ))}
     </section>
